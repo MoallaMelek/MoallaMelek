@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-28T20:58:05.222040+00:00",
+  "updated_at": "2026-11-29T02:09:33.756034+00:00",
   "user": "MoallaMelek",
   "stats": {
     "stars": 18,
@@ -16,14 +16,6 @@
     "active_days": 54
   },
   "days": [
-    {
-      "date": "2025-11-28",
-      "contributionCount": 0
-    },
-    {
-      "date": "2025-11-29",
-      "contributionCount": 0
-    },
     {
       "date": "2025-11-30",
       "contributionCount": 0
@@ -1478,6 +1470,10 @@
     },
     {
       "date": "2026-11-28",
+      "contributionCount": 0
+    },
+    {
+      "date": "2026-11-29",
       "contributionCount": 0
     }
   ]
