@@ -60,6 +60,7 @@ I care about systems that are technically credible *and* actually usable: clean 
 
 | Project | What it does | Stack |
 | --- | --- | --- |
+| [DÉCLIC O08](https://github.com/MoallaMelek/Declics-Knowledge-Tracing-for-Learner-Progress-and-Skill-Prediction.) | Musical knowledge tracing and a temporal GRU experiment with held-out evaluation, ablations, and an interactive lab | Python, PyTorch, FastAPI, JavaScript |
 | [agent-crash-lab](https://github.com/MoallaMelek/agent-crash-lab) | Reproducible SIGKILL crash matrix for Pydantic AI agents: measures which persistence, resume and idempotency-key choices duplicate, lose or strand a payment-like side effect, with a recorded-evidence viewer | Python, Pydantic AI, SQLite, pytest, GitHub Actions |
 | [Reward-Goblin](https://github.com/MoallaMelek/Reward-Goblin) | Reward hacking made visible: real PPO agents exploit misspecified reward functions, measured against a separate true objective across seeds and unseen layouts | Python, PyTorch, Stable-Baselines3, Gymnasium, Pymunk, FastAPI |
 | [Hydra-Agent-Orchestrator](https://github.com/MoallaMelek/Hydra-Agent-Orchestrator) | Cross-platform desktop app that runs, monitors and coordinates Claude Code and OpenAI Codex CLI agents in parallel | TypeScript, Node.js, MCP |
@@ -183,7 +184,7 @@ Five completed courses across **deep learning**, **generative AI**, **agentic AI
 
 ## What I Am Building Next
 
-- [Déclic — Learner Progress and Skill Prediction](https://github.com/MoallaMelek/Declics-Knowledge-Tracing-for-Learner-Progress-and-Skill-Prediction.): exploring deep-learning approaches to knowledge tracing and future learner performance, with reproducible evaluation as a priority
+- [DÉCLIC — Learner Progress and Skill Prediction](https://github.com/MoallaMelek/Declics-Knowledge-Tracing-for-Learner-Progress-and-Skill-Prediction.) · [Temporal Intelligence Lab](https://github.com/MoallaMelek/Declics-Knowledge-Tracing-for-Learner-Progress-and-Skill-Prediction./blob/main/docs/TEMPORAL_INTELLIGENCE_LAB.md). I integrated an interactive study into the app to compare how GRU variants predict note success after practice gaps. On SingPAD, two of three splits showed small improvements, with uncertainty intervals spanning zero.
 - Currently improving [Reward Goblin](https://github.com/MoallaMelek/Reward-Goblin), my reinforcement-learning playground for exploring reward hacking with real PPO agents and separate task-success evaluation
 - Smarter RAG-driven experiences with strong retrieval quality and practical UX
 - AI-first full-stack applications where backend intelligence directly shapes the interface
