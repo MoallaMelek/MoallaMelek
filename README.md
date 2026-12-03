@@ -30,6 +30,7 @@ I build intelligent software systems that connect **machine learning**, **backen
 
 - 🧠 **Applied ML & deep learning** — plant genomics, disease detection, explainable surrogate models
 - 👁️ **Computer vision** — real-time hand tracking, gesture recognition and AR interaction
+- 🔌 **TinyML / embedded AI** — int8 quantization and on-device inference on an 8-bit Arduino Uno
 - ⚡ **Real-time systems** — WebSocket streaming, Redis, observability dashboards
 - 🧩 **Full-stack AI products** — FastAPI / Django backends with React and Flutter frontends
 - 📚 **RAG & NLP** — knowledge-grounded assistants and workflow automation
@@ -43,6 +44,7 @@ I care about systems that are technically credible *and* actually usable: clean 
 ## Featured Projects
 
 <div align="center">
+  <a href="https://github.com/MoallaMelek/GestBot"><img width="49%" src="assets/pin-GestBot.svg" alt="GestBot — gesture-controlled LEDs with an int8 classifier running on an Arduino Uno" /></a>
   <a href="https://github.com/MoallaMelek/agent-crash-lab"><img width="49%" src="assets/pin-agent-crash-lab.svg?v=eec11bf3d514" alt="Agent Crash Lab — SIGKILL crash matrix for side-effecting Pydantic AI tools" /></a>
   <a href="https://github.com/MoallaMelek/Reward-Goblin"><img width="49%" src="assets/pin-Reward-Goblin.svg?v=c4f4839bd630" alt="Reward Goblin — PPO reward-hacking experiments" /></a>
   <a href="https://github.com/MoallaMelek/Hydra-Agent-Orchestrator"><img width="49%" src="assets/pin-Hydra-Agent-Orchestrator.svg?v=91c1f766a2c9" alt="Hydra — Claude Code and Codex CLI agent orchestration" /></a>
@@ -60,6 +62,7 @@ I care about systems that are technically credible *and* actually usable: clean 
 
 | Project | What it does | Stack |
 | --- | --- | --- |
+| [GestBot](https://github.com/MoallaMelek/GestBot) | TinyML gesture control: webcam hand landmarks on a Raspberry Pi, int8 classifier running on an Arduino Uno, three LEDs; full TinyMLOps pipeline with bit-exact C/Python parity and simulated-AVR tests | Python, TensorFlow/Keras, MediaPipe, C (AVR), simavr, Flask |
 | [DÉCLIC O08](https://github.com/MoallaMelek/Declics-Knowledge-Tracing-for-Learner-Progress-and-Skill-Prediction.) | Musical knowledge tracing and a temporal GRU experiment with held-out evaluation, ablations, and an interactive lab | Python, PyTorch, FastAPI, JavaScript |
 | [agent-crash-lab](https://github.com/MoallaMelek/agent-crash-lab) | Reproducible SIGKILL crash matrix for Pydantic AI agents: measures which persistence, resume and idempotency-key choices duplicate, lose or strand a payment-like side effect, with a recorded-evidence viewer | Python, Pydantic AI, SQLite, pytest, GitHub Actions |
 | [Reward-Goblin](https://github.com/MoallaMelek/Reward-Goblin) | Reward hacking made visible: real PPO agents exploit misspecified reward functions, measured against a separate true objective across seeds and unseen layouts | Python, PyTorch, Stable-Baselines3, Gymnasium, Pymunk, FastAPI |
@@ -156,7 +159,7 @@ Five completed courses across **deep learning**, **generative AI**, **agentic AI
 ---
 <!-- certifications:end -->
 
-<!-- Activity card refresh: 2026-11-21; owner-requested 30-commit batch. -->
+<!-- Activity card refresh: 2026-12-03; GestBot added. -->
 
 ## GitHub Analytics
 
@@ -185,6 +188,7 @@ Five completed courses across **deep learning**, **generative AI**, **agentic AI
 ## What I Am Building Next
 
 - [DÉCLIC — Learner Progress and Skill Prediction](https://github.com/MoallaMelek/Declics-Knowledge-Tracing-for-Learner-Progress-and-Skill-Prediction.) · [Temporal Intelligence Lab](https://github.com/MoallaMelek/Declics-Knowledge-Tracing-for-Learner-Progress-and-Skill-Prediction./blob/main/docs/TEMPORAL_INTELLIGENCE_LAB.md). I integrated an interactive study into the app to compare how GRU variants predict note success after practice gaps. On SingPAD, two of three splits showed small improvements, with uncertainty intervals spanning zero.
+- [GestBot](https://github.com/MoallaMelek/GestBot) — TinyML project at ESPRIT: software pipeline ready; real data collection and on-board validation next
 - Currently improving [Reward Goblin](https://github.com/MoallaMelek/Reward-Goblin), my reinforcement-learning playground for exploring reward hacking with real PPO agents and separate task-success evaluation
 - Smarter RAG-driven experiences with strong retrieval quality and practical UX
 - AI-first full-stack applications where backend intelligence directly shapes the interface
