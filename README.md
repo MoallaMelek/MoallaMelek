@@ -62,7 +62,7 @@ I care about systems that are technically credible *and* actually usable: clean 
 
 | Project | What it does | Stack |
 | --- | --- | --- |
-| [GestBot](https://github.com/MoallaMelek/GestBot) | TinyML gesture control: webcam hand landmarks on a Raspberry Pi, int8 classifier running on an Arduino Uno, three LEDs; full TinyMLOps pipeline with bit-exact C/Python parity and simulated-AVR tests | Python, TensorFlow/Keras, MediaPipe, C (AVR), simavr, Flask |
+| [GestBot](https://github.com/MoallaMelek/GestBot) | TinyML gesture control: webcam hand landmarks on a Raspberry Pi, int8 classifier running on an Arduino Uno, three LEDs; full TinyMLOps pipeline with bit-exact C/Python parity and simulated-AVR tests | Python, TensorFlow/Keras, MediaPipe, C (AVR), simavr, Flask; live Studio with in-browser hand tracking and a train-on-your-hand mode |
 | [DÉCLIC O08](https://github.com/MoallaMelek/Declics-Knowledge-Tracing-for-Learner-Progress-and-Skill-Prediction.) | Musical knowledge tracing and a temporal GRU experiment with held-out evaluation, ablations, and an interactive lab | Python, PyTorch, FastAPI, JavaScript |
 | [agent-crash-lab](https://github.com/MoallaMelek/agent-crash-lab) | Reproducible SIGKILL crash matrix for Pydantic AI agents: measures which persistence, resume and idempotency-key choices duplicate, lose or strand a payment-like side effect, with a recorded-evidence viewer | Python, Pydantic AI, SQLite, pytest, GitHub Actions |
 | [Reward-Goblin](https://github.com/MoallaMelek/Reward-Goblin) | Reward hacking made visible: real PPO agents exploit misspecified reward functions, measured against a separate true objective across seeds and unseen layouts | Python, PyTorch, Stable-Baselines3, Gymnasium, Pymunk, FastAPI |
@@ -159,7 +159,7 @@ Five completed courses across **deep learning**, **generative AI**, **agentic AI
 ---
 <!-- certifications:end -->
 
-<!-- Activity card refresh: 2026-12-03; GestBot added. -->
+<!-- Activity card refresh: 2026-12-03 23:58; GestBot Studio redesign. -->
 
 ## GitHub Analytics
 
