@@ -59,3 +59,5 @@
 - The offline verifier rejects active script content, embedded HTML and event-handler attributes in the required generated SVG cards.
 
 - After a successful run, inspect assets/activity-data.json for its timestamp, current counters and today's contribution count; compare against the live GitHub calendar if indexing is delayed.
+
+- The refresh is complete only when the workflow succeeds and the generated snapshot is verified. Preserve the existing README structure, theme, layout, card dimensions and project ordering; do not manually inflate metrics.
