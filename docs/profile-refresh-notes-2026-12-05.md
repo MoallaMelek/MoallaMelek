@@ -7,3 +7,5 @@
 - The scheduled workflow runs at minute 17 of each UTC hour; GitHub may delay scheduled jobs.
 
 - The same workflow supports manual dispatch from the Actions page.
+
+- Pushes to README.md, docs/**, scripts/**, tests/**, or the workflow file on master trigger regeneration.
