@@ -13,3 +13,5 @@
 - The profile-cards concurrency group cancels older in-progress runs when a newer run starts.
 
 - The workflow checks out master with complete history, then rebases generated changes before pushing.
+
+- Generated card commits are authored by github-actions[bot]; they must not be assumed to increase the account owner's contribution count.
