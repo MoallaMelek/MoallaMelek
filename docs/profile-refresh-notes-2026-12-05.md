@@ -55,3 +55,5 @@
 - The external streak service URL is versioned using the local streak and stats SVG contents plus the UTC date.
 
 - The workflow runs unit tests, refreshes profile views, generates cards, and audits the published assets before committing any changes.
+
+- The offline verifier rejects active script content, embedded HTML and event-handler attributes in the required generated SVG cards.
