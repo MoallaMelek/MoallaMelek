@@ -29,3 +29,5 @@
 - The inspected snapshot contains 366 dated records from 2025-12-05 through 2026-12-05.
 
 - The baseline calendar records 3 contributions on December 2, 15 on December 3, and zero on December 4 and 5.
+
+- Lifetime commit counts are retrieved by the generator's all_time_activity function; annual contributions are queried separately from GitHub.
