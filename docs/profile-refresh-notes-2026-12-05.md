@@ -37,3 +37,5 @@
 - The activity SVG uses its existing 900 × 280 canvas; the verifier checks those dimensions.
 
 - The generated heatmap uses the most recent 365 UTC dates and excludes future calendar padding.
+
+- The offline verifier enforces the existing five-color heatmap palette, preserving visual continuity.
