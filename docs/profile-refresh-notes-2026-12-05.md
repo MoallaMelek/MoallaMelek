@@ -27,3 +27,5 @@
 - The baseline snapshot reported a current streak of 0, a longest streak of 33 days, and 56 active days.
 
 - The inspected snapshot contains 366 dated records from 2025-12-05 through 2026-12-05.
+
+- The baseline calendar records 3 contributions on December 2, 15 on December 3, and zero on December 4 and 5.
