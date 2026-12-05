@@ -57,3 +57,5 @@
 - The workflow runs unit tests, refreshes profile views, generates cards, and audits the published assets before committing any changes.
 
 - The offline verifier rejects active script content, embedded HTML and event-handler attributes in the required generated SVG cards.
+
+- After a successful run, inspect assets/activity-data.json for its timestamp, current counters and today's contribution count; compare against the live GitHub calendar if indexing is delayed.
