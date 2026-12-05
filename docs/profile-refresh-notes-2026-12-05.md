@@ -43,3 +43,5 @@
 - The longest streak is a run of consecutive active UTC dates; the current streak starts from today or yesterday, depending on activity.
 
 - The recent activity card totals contributions for today, the trailing seven days, and the trailing 31 days. These totals are not commit-only counts.
+
+- Language percentages use the summed language byte counts from included repositories, excluding the generator's ignored languages.
