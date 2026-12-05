@@ -47,3 +47,5 @@
 - Language percentages use the summed language byte counts from included repositories, excluding the generator's ignored languages.
 
 - Featured project cards use repository descriptions, primary languages, star counts and fork counts from GitHub.
+
+- The existing profile-view snapshot retains the last good value if the upstream view counter is unavailable.
