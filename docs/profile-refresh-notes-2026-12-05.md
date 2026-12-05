@@ -35,3 +35,5 @@
 - The existing activity curve starts on September 26, 2026. Keep that historical anchor when refreshing the curve.
 
 - The activity SVG uses its existing 900 × 280 canvas; the verifier checks those dimensions.
+
+- The generated heatmap uses the most recent 365 UTC dates and excludes future calendar padding.
