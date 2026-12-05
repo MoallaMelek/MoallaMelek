@@ -51,3 +51,5 @@
 - The existing profile-view snapshot retains the last good value if the upstream view counter is unavailable.
 
 - The README image version parameters use the first 12 hexadecimal characters of each generated SVG's SHA-256 digest.
+
+- The external streak service URL is versioned using the local streak and stats SVG contents plus the UTC date.
