@@ -49,3 +49,5 @@
 - Featured project cards use repository descriptions, primary languages, star counts and fork counts from GitHub.
 
 - The existing profile-view snapshot retains the last good value if the upstream view counter is unavailable.
+
+- The README image version parameters use the first 12 hexadecimal characters of each generated SVG's SHA-256 digest.
