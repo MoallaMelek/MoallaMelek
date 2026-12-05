@@ -21,3 +21,5 @@
 - Contribution timestamps are interpreted using UTC dates in the custom cards; the current day is allowed to remain unfinished.
 
 - The inspected snapshot at 2026-12-05 19:19 UTC reported 607 lifetime commits and 660 contributions for 2026. These are baseline figures, not live results.
+
+- That same snapshot reported 18 stars, 23 pull requests, 12 issues and 16 public repositories.
