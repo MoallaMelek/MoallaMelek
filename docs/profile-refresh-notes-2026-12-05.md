@@ -45,3 +45,5 @@
 - The recent activity card totals contributions for today, the trailing seven days, and the trailing 31 days. These totals are not commit-only counts.
 
 - Language percentages use the summed language byte counts from included repositories, excluding the generator's ignored languages.
+
+- Featured project cards use repository descriptions, primary languages, star counts and fork counts from GitHub.
