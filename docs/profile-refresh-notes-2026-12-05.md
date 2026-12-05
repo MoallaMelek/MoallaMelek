@@ -39,3 +39,5 @@
 - The generated heatmap uses the most recent 365 UTC dates and excludes future calendar padding.
 
 - The offline verifier enforces the existing five-color heatmap palette, preserving visual continuity.
+
+- The longest streak is a run of consecutive active UTC dates; the current streak starts from today or yesterday, depending on activity.
