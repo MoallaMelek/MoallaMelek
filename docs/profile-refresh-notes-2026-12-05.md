@@ -9,3 +9,5 @@
 - The same workflow supports manual dispatch from the Actions page.
 
 - Pushes to README.md, docs/**, scripts/**, tests/**, or the workflow file on master trigger regeneration.
+
+- The profile-cards concurrency group cancels older in-progress runs when a newer run starts.
