@@ -31,3 +31,5 @@
 - The baseline calendar records 3 contributions on December 2, 15 on December 3, and zero on December 4 and 5.
 
 - Lifetime commit counts are retrieved by the generator's all_time_activity function; annual contributions are queried separately from GitHub.
+
+- The existing activity curve starts on September 26, 2026. Keep that historical anchor when refreshing the curve.
