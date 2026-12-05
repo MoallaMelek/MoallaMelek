@@ -53,3 +53,5 @@
 - The README image version parameters use the first 12 hexadecimal characters of each generated SVG's SHA-256 digest.
 
 - The external streak service URL is versioned using the local streak and stats SVG contents plus the UTC date.
+
+- The workflow runs unit tests, refreshes profile views, generates cards, and audits the published assets before committing any changes.
