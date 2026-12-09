@@ -385,9 +385,9 @@
 <rect data-date="2026-12-05" x="843.9" y="150" width="12.0" height="12" rx="2" fill="#26A641"><title>2026-12-05: 33 contributions</title></rect>
 <rect data-date="2026-12-06" x="859.4" y="60" width="12.0" height="12" rx="2" fill="#0E4429"><title>2026-12-06: 4 contributions</title></rect>
 <text x="859.4" y="52" class="muted">Dec</text>
-<rect data-date="2026-12-07" x="859.4" y="75" width="12.0" height="12" rx="2" fill="#161B22"><title>2026-12-07: 0 contributions</title></rect>
-<rect data-date="2026-12-08" x="859.4" y="90" width="12.0" height="12" rx="2" fill="#161B22"><title>2026-12-08: 0 contributions</title></rect>
-<rect data-date="2026-12-09" x="859.4" y="105" width="12.0" height="12" rx="2" fill="#161B22"><title>2026-12-09: 0 contributions</title></rect>
+<rect data-date="2026-12-07" x="859.4" y="75" width="12.0" height="12" rx="2" fill="#006D32"><title>2026-12-07: 24 contributions</title></rect>
+<rect data-date="2026-12-08" x="859.4" y="90" width="12.0" height="12" rx="2" fill="#0E4429"><title>2026-12-08: 8 contributions</title></rect>
+<rect data-date="2026-12-09" x="859.4" y="105" width="12.0" height="12" rx="2" fill="#006D32"><title>2026-12-09: 20 contributions</title></rect>
 <text x="10" y="85" class="muted">Mon</text>
 <text x="10" y="115" class="muted">Wed</text>
 <text x="10" y="145" class="muted">Fri</text>
