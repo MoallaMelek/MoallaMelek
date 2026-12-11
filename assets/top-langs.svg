@@ -12,16 +12,16 @@
 <rect x="0.5" y="0.5" rx="10" width="379" height="224" fill="#0D1117" stroke="#30363D"/>
 <text x="25" y="35" class="title">Most Used Languages</text>
 <clipPath id="bar"><rect x="25" y="55" width="330" height="8" rx="4"/></clipPath><g clip-path="url(#bar)">
-<rect x="25.00" y="55" width="136.95" height="8" fill="#3572A5"/>
-<rect x="161.45" y="55" width="55.68" height="8" fill="#f1e05a"/>
-<rect x="216.63" y="55" width="35.50" height="8" fill="#3178c6"/>
-<rect x="251.63" y="55" width="30.34" height="8" fill="#e34c26"/>
-<rect x="281.47" y="55" width="29.86" height="8" fill="#663399"/>
-<rect x="310.83" y="55" width="28.00" height="8" fill="#4F5D95"/>
-<rect x="338.33" y="55" width="9.19" height="8" fill="#DA5B0B"/>
-<rect x="347.02" y="55" width="4.57" height="8" fill="#00B4AB"/>
+<rect x="25.00" y="55" width="137.19" height="8" fill="#3572A5"/>
+<rect x="161.69" y="55" width="55.60" height="8" fill="#f1e05a"/>
+<rect x="216.79" y="55" width="35.45" height="8" fill="#3178c6"/>
+<rect x="251.74" y="55" width="30.33" height="8" fill="#e34c26"/>
+<rect x="281.58" y="55" width="29.82" height="8" fill="#663399"/>
+<rect x="310.90" y="55" width="27.96" height="8" fill="#4F5D95"/>
+<rect x="338.36" y="55" width="9.18" height="8" fill="#DA5B0B"/>
+<rect x="347.03" y="55" width="4.56" height="8" fill="#00B4AB"/>
 </g>
-<g class="fade" style="animation-delay:150ms"><circle cx="30" cy="86" r="5" fill="#3572A5"/><text x="41" y="90" class="label">Python <tspan class="muted">41.3%</tspan></text></g>
+<g class="fade" style="animation-delay:150ms"><circle cx="30" cy="86" r="5" fill="#3572A5"/><text x="41" y="90" class="label">Python <tspan class="muted">41.4%</tspan></text></g>
 <g class="fade" style="animation-delay:250ms"><circle cx="200" cy="86" r="5" fill="#f1e05a"/><text x="211" y="90" class="label">JavaScript <tspan class="muted">16.7%</tspan></text></g>
 <g class="fade" style="animation-delay:350ms"><circle cx="30" cy="116" r="5" fill="#3178c6"/><text x="41" y="120" class="label">TypeScript <tspan class="muted">10.6%</tspan></text></g>
 <g class="fade" style="animation-delay:450ms"><circle cx="200" cy="116" r="5" fill="#e34c26"/><text x="211" y="120" class="label">HTML <tspan class="muted">9.0%</tspan></text></g>
