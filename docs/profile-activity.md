@@ -250,3 +250,8 @@ hash only shows that the README points to those bytes. Check the named asset and
 snapshot field if their numbers disagree, then rerun the refresh to rebuild both
 together. The curve can include history older than the snapshot, so its total may
 exceed the sum of visible dates when the snapshot begins after the chart start.
+
+The offline active-content audit covers every local SVG referenced by the README,
+including featured project cards and the profile-view badge, as well as the
+required statistics cards. Embedded scripts, foreign HTML and event handlers fail
+the audit before the refresh workflow can publish generated assets.

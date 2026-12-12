@@ -126,6 +126,19 @@ class ProfileAuditTests(unittest.TestCase):
             path.write_text(svg.replace("</svg>", "<script>unsafe()</script></svg>"), encoding="utf-8")
             self.assertTrue(any(issue.startswith("svg.content:") for issue in verify.audit(root, NOW)))
 
+    def test_referenced_project_cards_are_checked_for_active_content(self):
+        for content in ('<script>unsafe()</script>', '<g onload="unsafe()"/>',
+                        '<foreignObject/>'):
+            with self.subTest(content=content), self.fixture() as root:
+                path = root / "assets/pin-example.svg"
+                path.write_text('<svg xmlns="http://www.w3.org/2000/svg">' +
+                                content + '</svg>', encoding="utf-8")
+                digest = hashlib.sha256(path.read_bytes()).hexdigest()[:12]
+                with (root / "README.md").open("a", encoding="utf-8") as readme:
+                    readme.write(f'<img src="assets/pin-example.svg?v={digest}"/>')
+                self.assertTrue(any(issue.startswith("svg.content:")
+                                    for issue in verify.audit(root, NOW)))
+
     def test_cli_reports_success_and_failure(self):
         with self.fixture() as root, patch.object(verify, "dt", CLOCK):
             output = io.StringIO()

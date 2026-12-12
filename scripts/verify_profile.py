@@ -227,8 +227,11 @@ def heatmap_palette(context):
 
 @check("svg.content: script, embedded HTML, or event handlers found")
 def svg_active_content(context):
-    for name in REQUIRED:
-        for node in context.svg(name).iter():
+    paths = {f"assets/{name}.svg" for name in REQUIRED}
+    paths.update(path for path, version in context.images())
+    for path in sorted(paths):
+        root = ET.fromstring(context.path(path).read_text(encoding="utf-8"))
+        for node in root.iter():
             if node.tag.rsplit("}", 1)[-1].lower() in {"script", "foreignobject"}:
                 return False
             if any(key.rsplit("}", 1)[-1].lower().startswith("on") for key in node.attrib):
