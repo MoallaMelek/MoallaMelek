@@ -188,7 +188,7 @@ Five completed courses across **deep learning**, **generative AI**, **agentic AI
 ## What I Am Building Next
 
 - [DÉCLIC — Learner Progress and Skill Prediction](https://github.com/MoallaMelek/Declics-Knowledge-Tracing-for-Learner-Progress-and-Skill-Prediction.) · [Temporal Intelligence Lab](https://github.com/MoallaMelek/Declics-Knowledge-Tracing-for-Learner-Progress-and-Skill-Prediction./blob/main/docs/TEMPORAL_INTELLIGENCE_LAB.md). The research lab now explains the network-versus-baseline results, per-split comparisons and the effect of practice gaps. On SingPAD, two of three temporal splits showed small improvements, with uncertainty intervals spanning zero. [Validation guide](https://github.com/MoallaMelek/Declics-Knowledge-Tracing-for-Learner-Progress-and-Skill-Prediction./blob/main/docs/O08_VALIDATION_QUICK_GUIDE.md).
-- [GestBot](https://github.com/MoallaMelek/GestBot) — TinyML project at ESPRIT: software pipeline ready; real data collection and on-board validation next
+- [GestBot](https://github.com/MoallaMelek/GestBot) — TinyML project at ESPRIT: software pipeline and external HaGRIDv2 benchmark available; participant data collection and on-board validation remain pending
 - Currently improving [Reward Goblin](https://github.com/MoallaMelek/Reward-Goblin), my reinforcement-learning playground for exploring reward hacking with real PPO agents and separate task-success evaluation
 - Smarter RAG-driven experiences with strong retrieval quality and practical UX
 - AI-first full-stack applications where backend intelligence directly shapes the interface
