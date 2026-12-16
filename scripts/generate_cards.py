@@ -81,14 +81,14 @@ def graphql(query, variables):
     return payload["data"]
 
 
-def all_time_activity(created_at):
+def all_time_activity(created_at, now=None):
     """contributionsCollection spans at most one year, so sum per calendar year."""
     q = """query($login: String!, $from: DateTime!, $to: DateTime!) {
       user(login: $login) { contributionsCollection(from: $from, to: $to) {
         totalCommitContributions
         contributionCalendar { weeks { contributionDays { date contributionCount } } }
       } } }"""
-    now = dt.datetime.now(dt.timezone.utc)
+    now = now or dt.datetime.now(dt.timezone.utc)
     total = 0
     days = []
     for year in range(created_at.year, now.year + 1):
@@ -99,7 +99,7 @@ def all_time_activity(created_at):
         total += collection["totalCommitContributions"]
         days.extend(d for week in collection["contributionCalendar"]["weeks"] for d in week["contributionDays"]
                     if start.date().isoformat() <= d["date"] <= end.date().isoformat())
-    return total, calendar_days(days)
+    return total, calendar_days(days, now.date())
 
 
 def frame(width, height, body, title=None):
@@ -212,8 +212,8 @@ def calendar_days(days, today=None):
     return [by_date[key] for key in sorted(by_date)]
 
 
-def activity_card(days):
-    days = [d for d in calendar_days(days) if d["date"] >= "2026-09-26"]
+def activity_card(days, today=None):
+    days = [d for d in calendar_days(days, today) if d["date"] >= "2026-09-26"]
     w, h, left, right, top, bottom = 900, 280, 50, 25, 55, 45
     if not days:
         return frame(w, h, '<text x="25" y="75" class="muted">No contribution data available yet.</text>', "Contribution Activity")
@@ -299,8 +299,8 @@ def streak_metrics(days, today=None):
     return {"current": current, "longest": longest, "active_days": len(active)}
 
 
-def streak_card(days):
-    values = streak_metrics(days)
+def streak_card(days, today=None):
+    values = streak_metrics(days, today)
     body = []
     for x, key, label in [(150, "active_days", "Active days"), (450, "current", "Current streak"), (750, "longest", "Longest streak")]:
         body.append(f'<text x="{x}" y="90" text-anchor="middle" class="value" style="font-size:32px;fill:{ICON}">{values[key]:,}</text>')
@@ -309,8 +309,8 @@ def streak_card(days):
     return frame(900, 180, "\n".join(body), "GitHub Streak")
 
 
-def recent_activity_card(days):
-    today = dt.datetime.now(dt.timezone.utc).date()
+def recent_activity_card(days, today=None):
+    today = today or dt.datetime.now(dt.timezone.utc).date()
     counts = {d["date"]: d["contributionCount"] for d in calendar_days(days, today)}
     def window(length):
         return sum(counts.get((today - dt.timedelta(days=i)).isoformat(), 0) for i in range(length))
@@ -325,7 +325,7 @@ def recent_activity_card(days):
     return frame(900, 170, "\n".join(body), "Recent Activity")
 
 
-def refresh_card_links():
+def refresh_card_links(today=None):
     """Change image URLs only when their generated contents change."""
     readme = OUT.parent / "README.md"
     content = readme.read_text(encoding="utf-8")
@@ -337,7 +337,7 @@ def refresh_card_links():
     # Keep the historical streak service fresh alongside the owned cards.
     streak_version = hashlib.sha256((OUT / "streak.svg").read_bytes() +
                                     (OUT / "stats.svg").read_bytes() +
-                                    dt.datetime.now(dt.timezone.utc).date().isoformat().encode()).hexdigest()[:12]
+                                    (today or dt.datetime.now(dt.timezone.utc).date()).isoformat().encode()).hexdigest()[:12]
     content = re.sub(r'(https://streak-stats\.demolab\.com[^"\s]*[&]v=)[A-Za-z0-9_-]+', lambda match: match.group(1) + streak_version, content)
     readme.write_text(content, encoding="utf-8")
 
@@ -359,7 +359,7 @@ def main():
         {"login": USER, "from": year_start.isoformat(), "to": now.isoformat()},
     )["user"]["contributionsCollection"]["contributionCalendar"]["totalContributions"]
 
-    commits, lifetime_days = all_time_activity(created)
+    commits, lifetime_days = all_time_activity(created, now)
     stats = {
         "stars": sum(r["stargazerCount"] for r in repos),
         "commits": commits,
@@ -385,10 +385,10 @@ def main():
     OUT.mkdir(exist_ok=True)
     (OUT / "stats.svg").write_text(stats_card(stats), encoding="utf-8")
     (OUT / "top-langs.svg").write_text(langs_card(langs), encoding="utf-8")
-    (OUT / "activity.svg").write_text(activity_card(lifetime_days), encoding="utf-8")
+    (OUT / "activity.svg").write_text(activity_card(lifetime_days, now.date()), encoding="utf-8")
     (OUT / "heatmap.svg").write_text(heatmap_card(lifetime_days, now.date()), encoding="utf-8")
-    (OUT / "streak.svg").write_text(streak_card(lifetime_days), encoding="utf-8")
-    (OUT / "recent-activity.svg").write_text(recent_activity_card(days), encoding="utf-8")
+    (OUT / "streak.svg").write_text(streak_card(lifetime_days, now.date()), encoding="utf-8")
+    (OUT / "recent-activity.svg").write_text(recent_activity_card(days, now.date()), encoding="utf-8")
     refreshed = now.strftime("%Y-%m-%d %H:%M UTC")
     (OUT / "activity-updated.svg").write_text(frame(900, 42,
         f'<text x="450" y="26" text-anchor="middle" class="muted">Updated {refreshed} · GitHub contribution calendar</text>'), encoding="utf-8")
@@ -399,7 +399,7 @@ def main():
     for name in PINNED:
         if name in by_name:
             (OUT / f"pin-{name}.svg").write_text(pin_card(by_name[name]), encoding="utf-8")
-    refresh_card_links()
+    refresh_card_links(now.date())
     print(json.dumps(stats))
 
 

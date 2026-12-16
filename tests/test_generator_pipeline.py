@@ -243,3 +243,26 @@ class GeneratorPipelineTests(unittest.TestCase):
                              unversion(README))
         self.generate(check)
 
+
+
+class RefreshDateTests(unittest.TestCase):
+    def test_explicit_snapshot_date_pins_every_card_to_same_day(self):
+        days = [day("2026-10-30", 2), day("2026-10-31", 4), day("2026-11-01", 99)]
+        snapshot_day = dt.date(2026, 10, 31)
+        with patch.object(cards, "dt", CLOCK):
+            activity = cards.activity_card(days, snapshot_day)
+            streak = cards.streak_card(days, snapshot_day)
+            recent = cards.recent_activity_card(days, snapshot_day)
+        self.assertIn("6 contributions", activity)
+        self.assertNotIn("105 contributions", activity)
+        self.assertIn(">2</text>", streak)
+        self.assertIn(">4</text>", recent)
+        self.assertNotIn(">99</text>", recent)
+
+    def test_history_uses_explicit_snapshot_time(self):
+        created = dt.datetime(2026, 1, 1, tzinfo=dt.timezone.utc)
+        now = dt.datetime(2026, 10, 30, 23, 59, tzinfo=dt.timezone.utc)
+        payload = collection(2, [day("2026-10-30", 2), day("2026-10-31", 99)])
+        with patch.object(cards, "graphql", return_value=payload) as request:
+            self.assertEqual(cards.all_time_activity(created, now), (2, [day("2026-10-30", 2)]))
+        self.assertEqual(request.call_args.args[1]["to"], now.isoformat())
