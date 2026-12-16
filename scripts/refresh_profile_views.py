@@ -60,9 +60,15 @@ def refresh(out=OUT):
             raise ValueError("Unexpectedly large badge response")
         count = read_count(svg)
         if out.exists():
-            previous = read_count(out.read_bytes())
-            if count < previous:
-                raise ValueError("Counter decreased; keeping the previous snapshot")
+            try:
+                previous = read_count(out.read_bytes())
+            except (ValueError, ET.ParseError):
+                # A corrupted cache is not a last-good value; recover with the
+                # independently validated upstream count instead of keeping it forever.
+                print("::warning::Replacing invalid cached profile views badge")
+            else:
+                if count < previous:
+                    raise ValueError("Counter decreased; keeping the previous snapshot")
         out.parent.mkdir(parents=True, exist_ok=True)
         temporary = out.with_suffix(".svg.tmp")
         temporary.write_text(render_badge(count), encoding="utf-8")

@@ -80,3 +80,13 @@ class ProfileViewRegressionTests(unittest.TestCase):
                 self.assertTrue(views.refresh(out))
             self.assertEqual(views.read_count(out.read_bytes()), 43)
             self.assertFalse(out.with_suffix(".svg.tmp").exists())
+
+    def test_valid_upstream_counter_recovers_corrupt_local_snapshot(self):
+        with tempfile.TemporaryDirectory() as directory:
+            out = Path(directory) / "views.svg"
+            out.write_text("<broken", encoding="utf-8")
+            response = MagicMock()
+            response.__enter__.return_value.read.return_value = views.render_badge(43).encode()
+            with patch.object(views.urllib.request, "urlopen", return_value=response):
+                self.assertTrue(views.refresh(out))
+            self.assertEqual(views.read_count(out.read_bytes()), 43)
