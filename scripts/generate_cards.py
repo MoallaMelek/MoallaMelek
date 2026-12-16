@@ -72,12 +72,17 @@ def graphql(query, variables):
     req = urllib.request.Request(
         "https://api.github.com/graphql",
         data=json.dumps({"query": query, "variables": variables}).encode(),
-        headers={"Authorization": f"bearer {TOKEN}", "User-Agent": USER},
+        headers={"Authorization": f"bearer {TOKEN}", "User-Agent": USER,
+                 "Content-Type": "application/json", "Accept": "application/json"},
     )
     with urllib.request.urlopen(req, timeout=30) as resp:
         payload = json.load(resp)
-    if "errors" in payload:
+    if not isinstance(payload, dict):
+        raise RuntimeError("GitHub GraphQL returned an invalid response object")
+    if payload.get("errors"):
         raise RuntimeError(payload["errors"])
+    if not isinstance(payload.get("data"), dict):
+        raise RuntimeError("GitHub GraphQL returned no data object")
     return payload["data"]
 
 

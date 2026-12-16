@@ -266,3 +266,21 @@ class RefreshDateTests(unittest.TestCase):
         with patch.object(cards, "graphql", return_value=payload) as request:
             self.assertEqual(cards.all_time_activity(created, now), (2, [day("2026-10-30", 2)]))
         self.assertEqual(request.call_args.args[1]["to"], now.isoformat())
+
+class GraphQLTransportTests(unittest.TestCase):
+    def test_json_transport_headers(self):
+        with patch.object(cards.urllib.request, "urlopen",
+                          return_value=io.BytesIO(b'{"data": {}}')) as request:
+            cards.graphql("query Test { viewer { login } }", {})
+        sent = request.call_args.args[0]
+        self.assertEqual(sent.get_header("Content-type"), "application/json")
+        self.assertEqual(sent.get_header("Accept"), "application/json")
+        self.assertEqual(sent.get_method(), "POST")
+
+    def test_malformed_payload_has_actionable_error(self):
+        for payload in ([], {}, {"data": None}, {"data": 3}):
+            with self.subTest(payload=payload), patch.object(
+                    cards.urllib.request, "urlopen",
+                    return_value=io.BytesIO(json.dumps(payload).encode())):
+                with self.assertRaisesRegex(RuntimeError, "GitHub GraphQL returned"):
+                    cards.graphql("query Test { viewer { login } }", {})
