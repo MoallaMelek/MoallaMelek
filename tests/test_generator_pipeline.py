@@ -75,7 +75,7 @@ class GeneratorPipelineTests(unittest.TestCase):
             result = cards.all_time_activity(created)
         return result, request.call_args_list
 
-    def generate(self, check, repositories=None):
+    def generate(self, check, repositories=None, rolling_days=None):
         if repositories is None:
             repositories = [
                 repo(cards.USER, [("Python", 9999)]),
@@ -89,7 +89,7 @@ class GeneratorPipelineTests(unittest.TestCase):
             "repositories": {"nodes": repositories},
             "pullRequests": {"totalCount": 3}, "issues": {"totalCount": 4},
             "contributionsCollection": {
-                "contributionCalendar": {"weeks": [{"contributionDays": days}]}
+                "contributionCalendar": {"weeks": [{"contributionDays": rolling_days if rolling_days is not None else days}]}
             },
         }
         year = {"user": {"contributionsCollection": {
@@ -217,6 +217,15 @@ class GeneratorPipelineTests(unittest.TestCase):
                 ET.fromstring(path.read_text(encoding="utf-8"))
             self.assertFalse(list(out.glob("pin-*.svg")))
         self.generate(check, repositories=[])
+
+    def test_calendar_cards_ignore_conflicting_overlap_from_an_earlier_query(self):
+        def check(root, out):
+            snapshot = json.loads((out / "activity-data.json").read_text())
+            self.assertEqual(snapshot["days"][-1]["contributionCount"], 20)
+            self.assertIn("40 contributions", (out / "activity.svg").read_text())
+            self.assertIn("2026-10-31: 20 contributions", (out / "heatmap.svg").read_text())
+            self.assertIn(">20</text>", (out / "recent-activity.svg").read_text())
+        self.generate(check, rolling_days=[day("2026-10-30", 20), day("2026-10-31", 1)])
 
     def test_snapshot_tracks_twenty_contributions_and_two_day_streak(self):
         def check(root, out):

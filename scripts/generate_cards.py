@@ -385,7 +385,11 @@ def main():
             entry["size"] += edge["size"]
     langs = sorted(sizes.values(), key=lambda l: l["size"], reverse=True)
 
-    days = [d for w in data["contributionsCollection"]["contributionCalendar"]["weeks"] for d in w["contributionDays"]]
+    # GitHub may index new commits between GraphQL requests. Use one
+    # calendar source for every card and the audit snapshot so overlapping
+    # dates cannot disagree within the same published refresh.
+    cutoff = (now - dt.timedelta(days=365)).date().isoformat()
+    days = [d for d in calendar_days(lifetime_days, now.date()) if d["date"] >= cutoff]
 
     OUT.mkdir(exist_ok=True)
     (OUT / "stats.svg").write_text(stats_card(stats), encoding="utf-8")
