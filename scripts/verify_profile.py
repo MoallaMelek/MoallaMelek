@@ -186,7 +186,7 @@ def current_streak_activity(context):
     expected = today in active or today - dt.timedelta(days=1) in active
     return (context.data["streak"]["current"] > 0) == expected
 
-@check("streak.length: current streak is smaller than visible consecutive history")
+@check("streak.length: current streak disagrees with visible consecutive history")
 def visible_streak_length(context):
     today = context.timestamp().date()
     active = context.active()
@@ -195,7 +195,10 @@ def visible_streak_length(context):
     while cursor in active:
         visible += 1
         cursor -= dt.timedelta(days=1)
-    return context.data["streak"]["current"] >= visible
+    current = context.data["streak"]["current"]
+    # A known inactive date proves the exact boundary. When the saved
+    # calendar starts later, lifetime history may legitimately extend it.
+    return current == visible if cursor in context.dates() else current >= visible
 
 @check("svg.files: expected all generated cards to be valid SVG")
 def svg_files(context):

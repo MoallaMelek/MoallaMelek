@@ -113,6 +113,14 @@ class ProfileAuditTests(unittest.TestCase):
             self.update_snapshot(root, lambda data: data["streak"].update(current=10, longest=1))
             self.assertTrue(any(issue.startswith("streak.order:") for issue in verify.audit(root, NOW)))
 
+    def test_known_inactive_day_prevents_an_overstated_current_streak(self):
+        with self.fixture() as root:
+            def change(data):
+                data["days"].insert(-1, {"date": "2026-11-07", "contributionCount": 0})
+                data["streak"].update(current=2, longest=2, active_days=2)
+            self.update_snapshot(root, change)
+            self.assertTrue(any(issue.startswith("streak.length:") for issue in verify.audit(root, NOW)))
+
     def test_changed_asset_requires_a_new_readme_version(self):
         with self.fixture() as root:
             path = root / "assets/activity.svg"
