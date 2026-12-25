@@ -40,7 +40,7 @@ TITLE, TEXT, MUTED, ACCENT, ICON = "#58A6FF", "#C9D1D9", "#8B949E", "#2563EB", "
 FONT = "font-family:'Segoe UI',Ubuntu,'Helvetica Neue',Sans-Serif"
 
 QUERY = """
-query($login: String!, $from: DateTime!, $to: DateTime!) {
+query($login: String!) {
   user(login: $login) {
     createdAt
     followers { totalCount }
@@ -55,14 +55,7 @@ query($login: String!, $from: DateTime!, $to: DateTime!) {
         languages(first: 20) { edges { size node { name color } } }
       }
     }
-    contributionsCollection(from: $from, to: $to) {
-      totalCommitContributions
-      restrictedContributionsCount
-      contributionCalendar {
-        totalContributions
-        weeks { contributionDays { date contributionCount } }
-      }
-    }
+
   }
 }
 """
@@ -353,18 +346,15 @@ def main():
     now = dt.datetime.now(dt.timezone.utc)
     data = graphql(
         QUERY,
-        {"login": USER, "from": (now - dt.timedelta(days=365)).isoformat(), "to": now.isoformat()},
+        {"login": USER},
     )["user"]
     repos = [r for r in data["repositories"]["nodes"] if r["name"] != USER]
     created = dt.datetime.fromisoformat(data["createdAt"].replace("Z", "+00:00"))
-    year_start = dt.datetime(now.year, 1, 1, tzinfo=dt.timezone.utc)
-    year_data = graphql(
-        """query($login: String!, $from: DateTime!, $to: DateTime!) { user(login: $login) {
-          contributionsCollection(from: $from, to: $to) { contributionCalendar { totalContributions } } } }""",
-        {"login": USER, "from": year_start.isoformat(), "to": now.isoformat()},
-    )["user"]["contributionsCollection"]["contributionCalendar"]["totalContributions"]
-
     commits, lifetime_days = all_time_activity(created, now)
+    # Derive annual contributions from the very same calendar snapshot used by
+    # the streak, heatmap and activity cards, avoiding an inconsistent second query.
+    year_data = sum(day["contributionCount"] for day in lifetime_days
+                    if f"{now.year}-01-01" <= day["date"] <= now.date().isoformat())
     stats = {
         "stars": sum(r["stargazerCount"] for r in repos),
         "commits": commits,

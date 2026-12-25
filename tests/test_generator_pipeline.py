@@ -92,8 +92,6 @@ class GeneratorPipelineTests(unittest.TestCase):
                 "contributionCalendar": {"weeks": [{"contributionDays": rolling_days if rolling_days is not None else days}]}
             },
         }
-        year = {"user": {"contributionsCollection": {
-            "contributionCalendar": {"totalContributions": 100}}}}
         with tempfile.TemporaryDirectory() as directory, ExitStack() as stack:
             root = Path(directory)
             out = root / "assets"
@@ -101,12 +99,13 @@ class GeneratorPipelineTests(unittest.TestCase):
             stack.enter_context(patch.object(cards, "OUT", out))
             stack.enter_context(patch.object(cards, "TOKEN", "offline-fixture"))
             stack.enter_context(patch.object(cards, "dt", CLOCK))
-            stack.enter_context(patch.object(cards, "graphql",
-                                             side_effect=[{"user": data}, year]))
+            request = stack.enter_context(patch.object(cards, "graphql",
+                                             return_value={"user": data}))
             stack.enter_context(patch.object(cards, "all_time_activity",
                                              return_value=(432, days)))
             stack.enter_context(patch("builtins.print"))
             cards.main()
+            request.assert_called_once_with(cards.QUERY, {"login": cards.USER})
             check(root, out)
 
 
@@ -233,6 +232,7 @@ class GeneratorPipelineTests(unittest.TestCase):
             self.assertEqual(data["days"], [day("2026-10-30", 20), day("2026-10-31", 20)])
             self.assertEqual(data["streak"], {"current": 2, "longest": 2, "active_days": 2})
             self.assertEqual(data["stats"]["commits"], 432)
+            self.assertEqual(data["stats"]["year_contribs"], 40)
             self.assertIn("Current streak", (out / "streak.svg").read_text())
         self.generate(check)
 
