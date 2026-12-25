@@ -161,6 +161,14 @@ def statistics_year(context):
     year = context.data["stats"]["year"]
     return type(year) is int and year == context.timestamp().year
 
+@check("stats.calendar_year: annual contribution total disagrees with calendar")
+def calendar_year_total(context):
+    year = context.timestamp().year
+    total = sum(day["contributionCount"] for day in context.days()
+                if dt.date.fromisoformat(day["date"]).year == year)
+    return context.data["stats"]["year_contribs"] == total
+
+
 @check("streak: expected an object")
 def streak_object(context):
     return isinstance(context.data["streak"], dict)

@@ -47,7 +47,7 @@ class ProfileAuditTests(unittest.TestCase):
             days = [{"date": "2026-10-31", "contributionCount": 20},
                     {"date": "2026-11-08", "contributionCount": 40}]
             stats = {"stars": 2, "commits": 100, "year": 2026,
-                     "year_contribs": 100, "prs": 3, "issues": 4, "repos": 5}
+                     "year_contribs": 60, "prs": 3, "issues": 4, "repos": 5}
             snapshot = {"updated_at": NOW.isoformat(), "user": cards.USER,
                         "stats": stats, "days": days,
                         "streak": cards.streak_metrics(days, NOW.date())}
@@ -79,6 +79,16 @@ class ProfileAuditTests(unittest.TestCase):
     def test_real_generated_cards_pass_all_checks(self):
         with self.fixture() as root:
             self.assertEqual(verify.audit(root, NOW), [])
+
+    def test_annual_count_must_agree_with_calendar_even_if_svg_matches(self):
+        with self.fixture() as root:
+            self.update_snapshot(root, lambda data: data["stats"].update(year_contribs=61))
+            path = root / "assets/stats.svg"
+            stats = json.loads((root / "assets/activity-data.json").read_text())["stats"]
+            path.write_text(cards.stats_card(stats), encoding="utf-8")
+            issues = verify.audit(root, NOW)
+            self.assertTrue(any(issue.startswith("stats.calendar_year:") for issue in issues))
+            self.assertFalse(any(issue.startswith("stats.rendered.year_contribs:") for issue in issues))
 
     def test_invalid_json_returns_diagnostics(self):
         with self.fixture() as root:
