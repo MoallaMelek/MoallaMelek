@@ -89,8 +89,9 @@ No third-party Python package is required.
 
 The total-commit value sums GitHub's `totalCommitContributions` across account
 years. Separate calendar-year queries avoid requesting the entire account
-history in one contribution collection. The current year's contribution total
-comes from its own January-to-refresh-time query.
+history in one contribution collection. The current year's contribution total is computed from the same lifetime calendar
+snapshot used for the cards, filtered from January 1 through the refresh date.
+This avoids disagreements between independently timed GitHub requests.
 
 These values measure different things: yearly contributions include activity
 beyond commits. Do not use the yearly total as a commit count or derive the
@@ -102,9 +103,10 @@ The curve includes dates from September 26, 2026 onward. Its vertical scale
 adapts to the highest count in that range, so a higher peak can change the
 positions of older points without changing their counts.
 
-The heatmap includes today and the preceding 364 dates. Dates before that
-window can still contribute to lifetime streak metrics. Both renderers remove
-future calendar padding; their different ranges are intentional.
+The heatmap includes today and the preceding 364 dates. The JSON audit snapshot
+can include one additional boundary date (365 days before today), while lifetime
+streak metrics also include older activity. Both renderers remove future calendar
+padding; their different ranges are intentional.
 
 ## Recent activity boundaries
 
