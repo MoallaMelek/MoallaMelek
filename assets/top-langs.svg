@@ -12,13 +12,13 @@
 <rect x="0.5" y="0.5" rx="10" width="379" height="224" fill="#0D1117" stroke="#30363D"/>
 <text x="25" y="35" class="title">Most Used Languages</text>
 <clipPath id="bar"><rect x="25" y="55" width="330" height="8" rx="4"/></clipPath><g clip-path="url(#bar)">
-<rect x="25.00" y="55" width="144.11" height="8" fill="#3572A5"/>
-<rect x="168.61" y="55" width="56.23" height="8" fill="#f1e05a"/>
-<rect x="224.34" y="55" width="34.10" height="8" fill="#3178c6"/>
-<rect x="257.95" y="55" width="31.70" height="8" fill="#e34c26"/>
-<rect x="289.15" y="55" width="26.33" height="8" fill="#4F5D95"/>
-<rect x="314.98" y="55" width="24.84" height="8" fill="#663399"/>
-<rect x="339.31" y="55" width="8.66" height="8" fill="#DA5B0B"/>
+<rect x="25.00" y="55" width="144.14" height="8" fill="#3572A5"/>
+<rect x="168.64" y="55" width="56.23" height="8" fill="#f1e05a"/>
+<rect x="224.36" y="55" width="34.10" height="8" fill="#3178c6"/>
+<rect x="257.96" y="55" width="31.69" height="8" fill="#e34c26"/>
+<rect x="289.16" y="55" width="26.33" height="8" fill="#4F5D95"/>
+<rect x="314.98" y="55" width="24.83" height="8" fill="#663399"/>
+<rect x="339.32" y="55" width="8.66" height="8" fill="#DA5B0B"/>
 <rect x="347.48" y="55" width="4.32" height="8" fill="#00B4AB"/>
 </g>
 <g class="fade" style="animation-delay:150ms"><circle cx="30" cy="86" r="5" fill="#3572A5"/><text x="41" y="90" class="label">Python <tspan class="muted">43.5%</tspan></text></g>
