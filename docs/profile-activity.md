@@ -39,6 +39,30 @@ python scripts/generate_cards.py
 The generator uses only Python's standard library. Its JSON snapshot records
 the refresh time in UTC; Tunisia local time is UTC+1.
 
+## Local work missing from the contribution calendar
+
+Run these commands inside each relevant local repository before assuming the
+calendar is wrong:
+
+```sh
+git fetch --all --prune
+git status -sb
+git branch -vv
+git log --all --since=7.days.ago --format="%h %aI %an <%ae> %s"
+git log --branches --not --remotes --oneline
+git config --get user.email
+```
+
+The last log lists commits reachable from local branches but not from any
+fetched remote branch. A clean working tree does not imply that commits have
+been pushed. Confirm the intended destination and inspect those changes before
+pushing. For already-pushed work, check GitHub's author association and whether
+the commit is reachable from the default branch. If an assistant committed under
+a separate GitHub identity, do not relabel it as the account owner's work.
+For future commits, set the appropriate verified author email in the local
+repository configuration. Never rewrite published history solely to change the
+calendar or manually insert missing contributions.
+
 ## Diagnosing a stale graph without changing its design
 
 Run `python -m unittest discover -s tests` before changing generation code. The
