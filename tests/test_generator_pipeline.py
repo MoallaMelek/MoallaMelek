@@ -252,6 +252,30 @@ class GeneratorPipelineTests(unittest.TestCase):
                              unversion(README))
         self.generate(check)
 
+    def test_new_year_resets_only_annual_total_not_lifetime(self):
+        now = dt.datetime(2027, 1, 1, 12, tzinfo=dt.timezone.utc)
+        days = [day("2026-12-30", 8), day("2026-12-31", 7), day("2027-01-01", 10)]
+        user = {"createdAt": "2024-01-01T00:00:00Z",
+                "repositories": {"nodes": []}, "pullRequests": {"totalCount": 0},
+                "issues": {"totalCount": 0}}
+        with tempfile.TemporaryDirectory() as directory, ExitStack() as stack:
+            root = Path(directory)
+            out = root / "assets"
+            (root / "README.md").write_text(README, encoding="utf-8")
+            stack.enter_context(patch.object(cards, "OUT", out))
+            stack.enter_context(patch.object(cards, "TOKEN", "offline-fixture"))
+            stack.enter_context(patch.object(cards, "dt", CLOCK))
+            stack.enter_context(patch(__name__ + ".NOW", now))
+            stack.enter_context(patch.object(cards, "graphql", return_value={"user": user}))
+            stack.enter_context(patch.object(cards, "all_time_activity", return_value=(987, days)))
+            stack.enter_context(patch("builtins.print"))
+            cards.main()
+            snapshot = json.loads((out / "activity-data.json").read_text())
+            self.assertEqual(snapshot["stats"]["year"], 2027)
+            self.assertEqual(snapshot["stats"]["year_contribs"], 10)
+            self.assertEqual(snapshot["stats"]["commits"], 987)
+            self.assertEqual(snapshot["streak"]["current"], 3)
+            self.assertEqual(snapshot["days"], days)
 
 
 class RefreshDateTests(unittest.TestCase):
