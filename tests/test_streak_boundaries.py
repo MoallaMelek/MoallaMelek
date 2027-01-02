@@ -19,3 +19,20 @@ class StreakBoundaryTests(unittest.TestCase):
         days=[{'date':'2026-01-01','contributionCount':2}]*3
         self.assertEqual(len(cards.calendar_days(days,dt.date(2026,1,1))),1)
         self.assertEqual(cards.streak_metrics(days,dt.date(2026,1,1))['active_days'],1)
+
+    def test_consistency_allows_only_one_gap_across_new_year(self):
+        today = dt.date(2027, 1, 2)
+        days = [{"date": (today - dt.timedelta(days=i)).isoformat(), "contributionCount": 1}
+                for i in range(15) if i not in (3, 13)]
+        self.assertEqual(cards.consistency_span(days, today), 13)
+        self.assertEqual(cards.streak_metrics(days, today)["current"], 3)
+        self.assertIn(">13 days</text>", cards.consistency_card(days, today))
+
+    def test_consistency_does_not_add_unfinished_or_trailing_days(self):
+        today = dt.date(2027, 1, 2)
+        days = [{"date": "2027-01-01", "contributionCount": 2},
+                {"date": "2027-01-02", "contributionCount": 0},
+                {"date": "2027-01-03", "contributionCount": 9}]
+        self.assertEqual(cards.consistency_span(days, today), 1)
+        self.assertEqual(cards.consistency_span([], today), 0)
+        self.assertEqual(cards.consistency_span(days, dt.date(2027, 1, 6)), 0)

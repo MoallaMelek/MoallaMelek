@@ -172,6 +172,7 @@ Five completed courses across **deep learning**, **generative AI**, **agentic AI
 
 <div align="center">
   <a href="https://github.com/MoallaMelek?tab=overview"><img height="180" src="https://streak-stats.demolab.com?user=MoallaMelek&theme=tokyonight&hide_border=true&background=0D1117&ring=58A6FF&fire=7EE787&currStreakLabel=E6EDF3&v=84fb86c7122b" alt="GitHub contribution streak — open live calendar" /></a>
+  <img width="100%" src="assets/consistency.svg?v=22af068d142e" alt="Custom consistency streak allowing one missed day" />
 </div>
 
 <div align="center">

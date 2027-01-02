@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="145" viewBox="0 0 900 145" fill="none" role="img">
+<style>
+  text { font-family:'Segoe UI',Ubuntu,'Helvetica Neue',Sans-Serif; }
+  .title { font-size: 18px; font-weight: 600; fill: #58A6FF; }
+  .label { font-size: 14px; fill: #C9D1D9; }
+  .value { font-size: 14px; font-weight: 700; fill: #C9D1D9; }
+  .muted { font-size: 12px; fill: #8B949E; }
+  .fade { opacity: 1; animation: fade .5s ease-in-out backwards; }
+  @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { .fade { animation: none; } }
+</style>
+<rect x="0.5" y="0.5" rx="10" width="899" height="144" fill="#0D1117" stroke="#30363D"/>
+
+
+<text x="450" y="38" text-anchor="middle" class="title">Consistency streak</text>
+<text x="450" y="86" text-anchor="middle" class="value" style="font-size:36px;fill:#7EE787">13 days</text>
+<text x="450" y="119" text-anchor="middle" class="label">Custom metric · Allows one missed day across the entire streak</text>
+</svg>

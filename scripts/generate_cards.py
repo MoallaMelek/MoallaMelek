@@ -297,6 +297,35 @@ def streak_metrics(days, today=None):
     return {"current": current, "longest": longest, "active_days": len(active)}
 
 
+def consistency_span(days, today=None):
+    """Current calendar span with at most one inactive day between active dates."""
+    today = today or dt.datetime.now(dt.timezone.utc).date()
+    active = {dt.date.fromisoformat(d["date"]) for d in calendar_days(days, today)
+              if d["contributionCount"] > 0}
+    day = dt.timedelta(days=1)
+    cursor = today if today in active else today - day
+    end = None
+    missed = span = 0
+    while missed <= 1:
+        if cursor in active:
+            end = end or cursor
+            span = (end - cursor).days + 1
+        else:
+            missed += 1
+        cursor -= day
+    return span
+
+
+def consistency_card(days, today):
+    span = consistency_span(days, today)
+    label = "day" if span == 1 else "days"
+    body = f"""
+<text x="450" y="38" text-anchor="middle" class="title">Consistency streak</text>
+<text x="450" y="86" text-anchor="middle" class="value" style="font-size:36px;fill:{ICON}">{span:,} {label}</text>
+<text x="450" y="119" text-anchor="middle" class="label">Custom metric · Allows one missed day across the entire streak</text>"""
+    return frame(900, 145, body)
+
+
 def streak_card(days, today=None):
     values = streak_metrics(days, today)
     body = []
@@ -331,7 +360,7 @@ def refresh_card_links(today=None):
         path = match.group(1)
         digest = hashlib.sha256((OUT.parent / path).read_bytes()).hexdigest()[:12]
         return f"{path}?v={digest}"
-    content = re.sub(r"(assets/(?:stats|top-langs|activity|heatmap|streak|recent-activity|activity-updated|profile-views|pin-[A-Za-z0-9-]+)\.svg)(?:\?v=[A-Za-z0-9_-]+)?", version, content)
+    content = re.sub(r"(assets/(?:stats|top-langs|activity|heatmap|streak|consistency|recent-activity|activity-updated|profile-views|pin-[A-Za-z0-9-]+)\.svg)(?:\?v=[A-Za-z0-9_-]+)?", version, content)
     # Keep the historical streak service fresh alongside the owned cards.
     streak_version = hashlib.sha256((OUT / "streak.svg").read_bytes() +
                                     (OUT / "stats.svg").read_bytes() +
@@ -386,6 +415,7 @@ def main():
     (OUT / "top-langs.svg").write_text(langs_card(langs), encoding="utf-8")
     (OUT / "activity.svg").write_text(activity_card(lifetime_days, now.date()), encoding="utf-8")
     (OUT / "heatmap.svg").write_text(heatmap_card(lifetime_days, now.date()), encoding="utf-8")
+    (OUT / "consistency.svg").write_text(consistency_card(lifetime_days, now.date()), encoding="utf-8")
     (OUT / "streak.svg").write_text(streak_card(lifetime_days, now.date()), encoding="utf-8")
     (OUT / "recent-activity.svg").write_text(recent_activity_card(days, now.date()), encoding="utf-8")
     refreshed = now.strftime("%Y-%m-%d %H:%M UTC")
